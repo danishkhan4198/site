@@ -48,3 +48,9 @@ h2 { font-size: 0.75rem; font-weight: 500; text-transform: uppercase; letter-spa
 .work-list a { display: flex; justify-content: space-between; gap: 16px; padding: 16px 0; color: var(--text); text-decoration: none; }
 .work-list a:hover .title { color: var(--accent); }
 .date { color: var(--text-muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* Hidden personal section, revealed by the dot at the bottom of the page */
+.personal { margin-top: 64px; animation: fade-in 0.6s ease both; }
+.secret { display: block; margin: 120px auto 0; background: none; border: 0; color: var(--border); font: inherit; font-size: 1.6rem; line-height: 1; padding: 12px 20px; cursor: default; transition: color 0.3s; }
+.secret:hover, .secret:focus-visible { color: var(--accent); outline: none; }
+@keyframes fade-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }

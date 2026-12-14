@@ -37,9 +37,31 @@
                 <ul class="work-list">
                 </ul>
             </section>
+
+            <!-- Hidden: the small dot below reveals this section. Add personal pages as <li> items. -->
+            <section id="personal" class="personal" hidden>
+                <h2>Personal</h2>
+                <ul class="work-list">
+                    <li><a href="https://home.danish.click/"><span class="title">Homethings</span><span class="date">home.danish.click</span></a></li>
+                    <li><a href="https://bar.danish.click/"><span class="title">Prebatching</span><span class="date">bar.danish.click</span></a></li>
+                </ul>
+            </section>
+
+            <button class="secret" id="secret" type="button" aria-controls="personal" aria-expanded="false" aria-label="More">·</button>
         </main>
 
     </div>
 
+    <script>
+        const btn = document.getElementById('secret');
+        const sec = document.getElementById('personal');
+        btn.addEventListener('click', () => {
+            const open = sec.hidden;
+            sec.hidden = !open;
+            btn.setAttribute('aria-expanded', String(open));
+            if (open) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+        if (location.hash === '#personal') { sec.hidden = false; btn.setAttribute('aria-expanded', 'true'); }
+    </script>
 </body>
 </html>
